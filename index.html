@@ -133,6 +133,27 @@
   footer{padding:36px 0;color:var(--faint);font-size:13px}
   .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{color:var(--muted)}
+
+  /* product demo (illustration) */
+  .pdemo{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(23,27,34,.05)}
+  .pdemo-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}
+  .pdemo-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+  .pdemo-live{font-family:var(--mono);font-size:10.5px;color:var(--faint);display:flex;align-items:center;gap:6px;flex:none}
+  .pdemo-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#1a8f5a;animation:pdemo-pulse 1.6s ease infinite}
+  @keyframes pdemo-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .pdemo-track{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}
+  @media(max-width:640px){.pdemo-track{grid-template-columns:1fr}.pdemo-arrow{transform:rotate(90deg);padding:6px 0}}
+  .pstage{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:13px 14px;min-height:96px;transition:border-color .3s,box-shadow .3s}
+  .pstage.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accentsoft)}
+  .pstage-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .pstage-v{font-family:var(--mono);font-size:14px;color:var(--ink);font-weight:600;min-height:21px}
+  .pstage-sub{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:5px;min-height:15px}
+  .pstage-hash{color:var(--accent);word-break:break-all;font-weight:500}
+  .pcheck{color:#1a8f5a;font-weight:700}
+  .pdemo-arrow{display:flex;align-items:center;justify-content:center;padding:0 10px;color:var(--line2);transition:color .3s}
+  .pdemo-arrow svg{width:20px;height:20px}
+  .pdemo-arrow.flow{color:var(--accent)}
+  .pdemo-cap{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:14px;text-align:center}
 </style>
 </head>
 <body>
@@ -188,11 +209,31 @@
   <h2>Labionexus Gateway.</h2>
   <p>The weak point in that chain is usually the standalone instrument: a balance, a pH meter, a Karl Fischer titrator whose reading an analyst still copies into the record by hand. <strong>Labionexus Gateway</strong> takes the reading straight from the instrument, signs it, and carries it into the laboratory information system with the audit trail attached.</p>
   <p style="margin-top:16px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--accentsoft);border-radius:0 8px 8px 0;max-width:66ch"><strong style="color:var(--ink)">Say</strong> an analyst reads 0.12% water on a Karl Fischer titrator and types it into the LIMS. A finger slips, 0.12 becomes 0.21, and the batch ships on a number no one can trace back. The Gateway removes the keystroke: the titrator's value is the value in the record.</p>
-  <div class="flow" style="margin-top:22px;max-width:520px">
-    <div class="flow-title">What the Gateway does</div>
-    <div class="flow-row"><b>Instrument</b><span>raw reading</span></div>
-    <div class="flow-row"><b>Labionexus Gateway</b><span>read, sign, SHA-256</span></div>
-    <div class="flow-row"><b>Lab information system</b><span>signed result</span></div>
+  <div class="pdemo" aria-label="Illustration of how a reading is captured, signed and pushed to the LIMS">
+    <div class="pdemo-head">
+      <span class="pdemo-title">A reading, captured and signed</span>
+      <span class="pdemo-live">illustration</span>
+    </div>
+    <div class="pdemo-track">
+      <div class="pstage" id="ps1">
+        <div class="pstage-k">Karl Fischer titrator</div>
+        <div class="pstage-v" id="ps1v">&nbsp;</div>
+        <div class="pstage-sub" id="ps1s">waiting</div>
+      </div>
+      <div class="pdemo-arrow" id="pa1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="pstage" id="ps2">
+        <div class="pstage-k">Labionexus Gateway</div>
+        <div class="pstage-v" id="ps2v">idle</div>
+        <div class="pstage-sub pstage-hash" id="ps2s">&nbsp;</div>
+      </div>
+      <div class="pdemo-arrow" id="pa2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="pstage" id="ps3">
+        <div class="pstage-k">LabWare LIMS</div>
+        <div class="pstage-v" id="ps3v">&nbsp;</div>
+        <div class="pstage-sub" id="ps3s">waiting</div>
+      </div>
+    </div>
+    <div class="pdemo-cap">Illustration of the capture, sign and push sequence. Not a recording of a customer deployment.</div>
   </div>
   <div class="cols">
     <div class="box">
@@ -267,6 +308,51 @@
     }, { threshold: 0.12 });
     els.forEach(function(e){ io.observe(e); });
   }
+})();
+</script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ps2 = document.getElementById('ps2');
+  if(!ps2) return;
+  var ps1=document.getElementById('ps1'),ps3=document.getElementById('ps3'),
+      ps1v=document.getElementById('ps1v'),ps1s=document.getElementById('ps1s'),
+      ps2v=document.getElementById('ps2v'),ps2s=document.getElementById('ps2s'),
+      ps3v=document.getElementById('ps3v'),ps3s=document.getElementById('ps3s'),
+      pa1=document.getElementById('pa1'),pa2=document.getElementById('pa2');
+  var VAL='0.1183 %', HASH='sha256:a3f1c9…7e2b';
+  function finalState(){
+    ps1v.textContent=VAL; ps1s.textContent='water content';
+    ps2v.textContent='signed'; ps2s.textContent=HASH;
+    ps3v.innerHTML=VAL+' <span class="pcheck">✓</span>'; ps3s.textContent='signed, audit trail attached';
+  }
+  if(reduce){ finalState(); return; }
+  var t=[];
+  function reset(){
+    [ps1,ps2,ps3].forEach(function(s){s.classList.remove('active');});
+    pa1.classList.remove('flow'); pa2.classList.remove('flow');
+    ps1v.innerHTML='&nbsp;'; ps1s.textContent='waiting';
+    ps2v.textContent='idle'; ps2s.innerHTML='&nbsp;';
+    ps3v.innerHTML='&nbsp;'; ps3s.textContent='waiting';
+  }
+  function run(){
+    reset();
+    t.push(setTimeout(function(){ ps1.classList.add('active'); ps1s.textContent='reading'; },500));
+    t.push(setTimeout(function(){ ps1v.textContent=VAL; ps1s.textContent='water content'; },1300));
+    t.push(setTimeout(function(){ pa1.classList.add('flow'); },1900));
+    t.push(setTimeout(function(){ ps1.classList.remove('active'); ps2.classList.add('active'); ps2v.textContent='signing…'; },2300));
+    t.push(setTimeout(function(){ ps2v.textContent='signed'; ps2s.textContent=HASH; },3300));
+    t.push(setTimeout(function(){ pa2.classList.add('flow'); },3900));
+    t.push(setTimeout(function(){ ps2.classList.remove('active'); ps3.classList.add('active'); ps3v.textContent=VAL; ps3s.textContent='writing'; },4300));
+    t.push(setTimeout(function(){ ps3v.innerHTML=VAL+' <span class="pcheck">✓</span>'; ps3s.textContent='signed, audit trail attached'; },5100));
+    t.push(setTimeout(function(){ ps3.classList.remove('active'); },6100));
+    t.push(setTimeout(run,8200));
+  }
+  var started=false;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting && !started){ started=true; run(); } });
+  },{threshold:.35});
+  io.observe(ps2);
 })();
 </script>
 </body>
