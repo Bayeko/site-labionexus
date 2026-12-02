@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "710655f3e07e44c4b5abcda4d6130d7a"}'></script>
 <style>
   :root{
     --bg:#fbfbf9; --bg2:#f4f4f0; --panel:#ffffff;
@@ -151,6 +152,7 @@
     <div class="eyebrow">Lab automation and data in regulated environments</div>
     <h1>The result at the bench, and the <span class="hl">record that has to trust it</span>.</h1>
     <p class="sub">A laboratory produces a result: an analyst at the bench, a robot, an instrument. Somewhere else, a regulated record has to trust that result, in a batch record, a certificate of analysis, a qualification file.</p>
+    <div style="margin-bottom:6px"><a class="btn" href="#contact">Start a conversation</a></div>
     <div class="cred">
       <span>Lonza &middot; purification and lab automation</span>
       <span>Roche &middot; GxP master data</span>
@@ -185,6 +187,13 @@
   <div class="eyebrow">What I'm building</div>
   <h2>Labionexus Gateway.</h2>
   <p>The weak point in that chain is usually the standalone instrument: a balance, a pH meter, a Karl Fischer titrator whose reading an analyst still copies into the record by hand. <strong>Labionexus Gateway</strong> takes the reading straight from the instrument, signs it, and carries it into the laboratory information system with the audit trail attached.</p>
+  <p style="margin-top:16px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--accentsoft);border-radius:0 8px 8px 0;max-width:66ch"><strong style="color:var(--ink)">Say</strong> an analyst reads 0.12% water on a Karl Fischer titrator and types it into the LIMS. A finger slips, 0.12 becomes 0.21, and the batch ships on a number no one can trace back. The Gateway removes the keystroke: the titrator's value is the value in the record.</p>
+  <div class="flow" style="margin-top:22px;max-width:520px">
+    <div class="flow-title">What the Gateway does</div>
+    <div class="flow-row"><b>Instrument</b><span>raw reading</span></div>
+    <div class="flow-row"><b>Labionexus Gateway</b><span>read, sign, SHA-256</span></div>
+    <div class="flow-row"><b>Lab information system</b><span>signed result</span></div>
+  </div>
   <div class="cols">
     <div class="box">
       <div class="tag">Capture</div>
@@ -222,7 +231,9 @@
 
 <section class="contact rv" id="contact"><div class="wrap">
   <div class="eyebrow">Get in touch</div>
-  <h2>Write a few lines.</h2>
+  <h2>Looking for a first design-partner lab.</h2>
+  <p>If you run QA or lab operations at a Swiss mid-pharma or CDMO, and your analysts still hand-key instrument readings into the record, I want to deploy the Gateway on one site with you and get it right together. A few lines about your instruments and your LIMS is enough to start.</p>
+  <p style="margin-top:20px"><a class="btn" href="mailto:info@labionexus.ch?subject=Labionexus%20Gateway%20pilot">Email me about a pilot</a></p>
   <div class="contact-grid">
     <div>
       <div style="margin-top:24px">
