@@ -134,12 +134,32 @@
   .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{color:var(--muted)}
 
-  /* product screenshots */
-  .shots{display:grid;grid-template-columns:1fr;gap:22px;margin-top:24px}
-  .shot{margin:0}
-  .shot a{display:block}
-  .shot img{width:100%;height:auto;display:block;border:1px solid var(--line2);border-radius:10px}
-  .shot figcaption{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--faint);margin-top:8px}
+  /* product showcase */
+  .stage{position:relative;margin-top:30px;padding:26px 26px 22px;border-radius:18px;overflow:hidden;
+    background:radial-gradient(120% 90% at 85% 0%,rgba(42,163,196,.34),transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(16,185,129,.16),transparent 60%),linear-gradient(160deg,#0f1a24,#0b1118 70%);
+    box-shadow:0 24px 60px -28px rgba(11,17,24,.55)}
+  .stage-radio{position:absolute;opacity:0;pointer-events:none}
+  .stage-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10)}
+  .stage-tabs label{cursor:pointer;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.62);padding:7px 16px;border-radius:999px;transition:background .18s,color .18s}
+  .stage-tabs label:hover{color:#fff}
+  #stage-meas:checked~.stage-tabs label[for=stage-meas],#stage-audit:checked~.stage-tabs label[for=stage-audit]{background:#fff;color:#0f1a24}
+  #stage-meas:focus-visible~.stage-tabs label[for=stage-meas],#stage-audit:focus-visible~.stage-tabs label[for=stage-audit]{outline:2px solid #7fd3e6;outline-offset:2px}
+  .win{margin-top:18px;border-radius:12px;overflow:hidden;background:#0d141c;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+  .win-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#141d27;border-bottom:1px solid rgba(255,255,255,.08)}
+  .win-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+  .win-bar span{margin-left:10px;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pane{margin:0;display:none}
+  .pane a{display:block}
+  .pane img{width:100%;height:auto;display:block}
+  #stage-meas:checked~.win .pane-meas,#stage-audit:checked~.win .pane-audit{display:block;animation:stagein .28s ease}
+  @keyframes stagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .notes{list-style:none;display:none;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  #stage-meas:checked~.notes-meas,#stage-audit:checked~.notes-audit{display:grid}
+  .notes li{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.72);padding-left:14px;border-left:2px solid #2aa3c4}
+  .notes b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7fd3e6;margin-bottom:3px}
+  section p.stage-foot{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.38);margin-top:18px;max-width:none}
+  @media(max-width:640px){.stage{padding:16px 14px 16px;border-radius:14px}.notes{grid-template-columns:1fr;gap:10px}.win-bar span{display:none}}
+  @media(prefers-reduced-motion:reduce){#stage-meas:checked~.win .pane-meas,#stage-audit:checked~.win .pane-audit{animation:none}}
 </style>
 </head>
 <body>
@@ -195,15 +215,33 @@
   <h2>Labionexus Gateway.</h2>
   <p>The weak point in that chain is usually the standalone instrument: a balance, a pH meter, a Karl Fischer titrator whose reading an analyst still copies into the record by hand. <strong>Labionexus Gateway</strong> takes the reading straight from the instrument, signs it, and carries it into the laboratory information system with the audit trail attached.</p>
   <p style="margin-top:16px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--accentsoft);border-radius:0 8px 8px 0;max-width:66ch"><strong style="color:var(--ink)">Say</strong> an analyst reads 0.12% water on a Karl Fischer titrator and types it into the LIMS. A finger slips, 0.12 becomes 0.21, and the batch ships on a number no one can trace back. The Gateway removes the keystroke: the titrator's value is the value in the record.</p>
-  <div class="shots">
-    <figure class="shot">
-      <a href="/gateway-measurements.png"><img src="/gateway-measurements.png" width="1732" height="754" loading="lazy" alt="Labionexus platform, measurements view for a Karl Fischer titrator: three water content readings (0.11 %, 0.14 %, 0.12 %), each with its timestamp and the start of its SHA-256 hash"></a>
-      <figcaption>The Karl Fischer example in the platform: each water content reading is stored with its timestamp and a SHA-256 hash (right). Demo data.</figcaption>
-    </figure>
-    <figure class="shot">
-      <a href="/gateway-audit-trail.png"><img src="/gateway-audit-trail.png" width="2360" height="1012" loading="lazy" alt="Labionexus platform, audit trail filtered on measurements: chain verified, 17 records, 0 broken; each entry shows timestamp, operation, user, changes and signature, with CSV and certified PDF export"></a>
-      <figcaption>The audit trail behind those readings: one chained entry per measurement, with the chain check shown on top (17 records, 0 broken). Demo data.</figcaption>
-    </figure>
+  <div class="stage">
+    <input class="stage-radio" type="radio" name="stage" id="stage-meas" checked>
+    <input class="stage-radio" type="radio" name="stage" id="stage-audit">
+    <div class="stage-tabs" role="presentation">
+      <label for="stage-meas">Measurements</label>
+      <label for="stage-audit">Audit trail</label>
+    </div>
+    <div class="win">
+      <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Labionexus · Laboratory Data Platform</span></div>
+      <figure class="pane pane-meas">
+        <a href="/gateway-measurements.png"><img src="/gateway-measurements.png" width="1732" height="754" alt="Labionexus platform, measurements view for a Karl Fischer titrator: three water content readings (0.11 %, 0.14 %, 0.12 %), each with its timestamp and the start of its SHA-256 hash"></a>
+      </figure>
+      <figure class="pane pane-audit">
+        <a href="/gateway-audit-trail.png"><img src="/gateway-audit-trail.png" width="2360" height="1012" loading="lazy" alt="Labionexus platform, audit trail filtered on measurements: chain verified, 17 records, 0 broken; each entry shows timestamp, operation, user, changes and signature, with CSV and certified PDF export"></a>
+      </figure>
+    </div>
+    <ul class="notes notes-meas">
+      <li><b>The reading</b>Water content from the Karl Fischer titrator: 0.12 %.</li>
+      <li><b>The timestamp</b>When the instrument measured it.</li>
+      <li><b>The hash</b>A SHA-256 fingerprint stored with every value.</li>
+    </ul>
+    <ul class="notes notes-audit">
+      <li><b>The chain check</b>17 records, 0 broken.</li>
+      <li><b>One entry per reading</b>Who, when, and what changed.</li>
+      <li><b>The export</b>Audit CSV or certified PDF.</li>
+    </ul>
+    <p class="stage-foot">Demo data. Select the screen to open it full size.</p>
   </div>
   <div class="cols">
     <div class="box">
