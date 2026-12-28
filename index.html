@@ -181,6 +181,8 @@
     .rec{font-size:10px}
   }
   .notes{list-style:none;display:none;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .notes-flow{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:900px){.notes-flow{grid-template-columns:1fr 1fr}}
   #stage-flow:checked~.notes-flow,#stage-meas:checked~.notes-meas,#stage-audit:checked~.notes-audit{display:grid}
   .notes li{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.72);padding-left:14px;border-left:2px solid #2aa3c4}
   .notes b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7fd3e6;margin-bottom:3px}
@@ -251,7 +253,7 @@
       <label for="stage-meas">Measurements</label>
       <label for="stage-audit">Audit trail</label>
     </div>
-    <div class="dia" role="img" aria-label="Diagram: instruments (balance, pH meter, Karl Fischer titrator, osmometer) are read by the Labionexus Gateway over serial, USB, file export or API. The Gateway turns each reading into one record with sample, instrument, parameter, value, unit, time, operator, lot, method, hash and signature, and pushes it to the laboratory systems: LIMS, chromatography data system, QMS, or any system through the REST API, webhooks and CSV or PDF export.">
+    <div class="dia" role="img" aria-label="Diagram: instruments (balance, pH meter, Karl Fischer titrator, osmometer) are read by the Labionexus Gateway over serial, USB, file export or API. The Gateway turns each reading into one record with sample, instrument, parameter, value, unit, time, operator, lot, method, a SHA-256 hash and an Ed25519 signature, and pushes it to the laboratory systems: LIMS, chromatography data system, QMS, or any system through the REST API, webhooks and CSV or PDF export.">
       <div class="dia-col">
         <div class="dia-h">Instruments</div>
         <div class="node"><b>Balance</b><span>RS232</span></div>
@@ -273,7 +275,7 @@
   <i>"lot"</i>:         "LOT-24A117",
   <i>"method"</i>:      "KF-USP921-Ic",
   <i>"hash"</i>:        <u>"sha256:f7b24e80…"</u>,
-  <i>"signature"</i>:   <u>"device key"</u>
+  <i>"signature"</i>:   <u>"ed25519:9c41d7a2…"</u>
 }</code></pre>
       </div>
       <div class="dia-arrow"><span>pushes</span></div>
@@ -294,11 +296,12 @@
         <a href="/gateway-audit-trail.png"><img src="/gateway-audit-trail.png" width="2360" height="1012" loading="lazy" alt="Labionexus platform, audit trail filtered on measurements: chain verified, 17 records, 0 broken; each entry shows timestamp, operation, user, changes and signature, with CSV and certified PDF export"></a>
       </figure>
     </div>
-    <ul class="notes notes-flow">
-      <li><b>In</b>Serial, USB, a file export or an API: whatever the instrument speaks.</li>
-      <li><b>The record</b>The same fields for every instrument, hashed and signed at the source.</li>
-      <li><b>Out</b>Structured data in the system you already run, not a PDF filed by hand.</li>
-    </ul>
+    <ol class="notes notes-flow">
+      <li><b>1 · Read</b>Serial, USB, a file export or an API: whatever the instrument speaks. No one retypes the number.</li>
+      <li><b>2 · Hash</b>SHA-256 over the whole record. Change one digit later and the hash no longer matches.</li>
+      <li><b>3 · Sign</b>The Gateway signs with its own Ed25519 key. Anyone can re-verify with the public key alone.</li>
+      <li><b>4 · Chain</b>Each audit entry is tied to the one before it (HMAC-SHA256). Append-only: an edited or missing entry breaks the chain.</li>
+    </ol>
     <ul class="notes notes-meas">
       <li><b>The reading</b>Water content from the Karl Fischer titrator: 0.12 %.</li>
       <li><b>The timestamp</b>When the instrument measured it.</li>
