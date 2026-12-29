@@ -134,12 +134,61 @@
   .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{color:var(--muted)}
 
-  /* product screenshots */
-  .shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
-  @media(max-width:640px){.shots{grid-template-columns:1fr}}
-  .shot{margin:0}
-  .shot img{width:100%;height:auto;display:block;border:1px solid var(--line2);border-radius:10px}
-  .shot figcaption{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:8px}
+  /* product showcase */
+  .stage{position:relative;margin-top:30px;padding:26px 26px 22px;border-radius:18px;overflow:hidden;
+    background:radial-gradient(120% 90% at 85% 0%,rgba(42,163,196,.34),transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(16,185,129,.16),transparent 60%),linear-gradient(160deg,#0f1a24,#0b1118 70%);
+    box-shadow:0 24px 60px -28px rgba(11,17,24,.55)}
+  .stage-radio{position:absolute;opacity:0;pointer-events:none}
+  .stage-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10)}
+  .stage-tabs label{cursor:pointer;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.62);padding:7px 16px;border-radius:999px;transition:background .18s,color .18s}
+  .stage-tabs label:hover{color:#fff}
+  #stage-flow:checked~.stage-tabs label[for=stage-flow],#stage-meas:checked~.stage-tabs label[for=stage-meas],#stage-audit:checked~.stage-tabs label[for=stage-audit]{background:#fff;color:#0f1a24}
+  #stage-flow:focus-visible~.stage-tabs label[for=stage-flow],#stage-meas:focus-visible~.stage-tabs label[for=stage-meas],#stage-audit:focus-visible~.stage-tabs label[for=stage-audit]{outline:2px solid #7fd3e6;outline-offset:2px}
+  .win{display:none;margin-top:18px;border-radius:12px;overflow:hidden;background:#0d141c;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+  .win-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#141d27;border-bottom:1px solid rgba(255,255,255,.08)}
+  .win-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+  .win-bar span{margin-left:10px;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #stage-meas:checked~.win,#stage-audit:checked~.win{display:block}
+  .pane{margin:0;display:none}
+  .pane a{display:block}
+  .pane img{width:100%;height:auto;display:block}
+  #stage-meas:checked~.win .pane-meas,#stage-audit:checked~.win .pane-audit{display:block;animation:stagein .28s ease}
+  @keyframes stagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .dia{display:none;margin-top:18px;grid-template-columns:minmax(0,1fr) 54px minmax(0,1.55fr) 54px minmax(0,1fr);align-items:center}
+  #stage-flow:checked~.dia{display:grid;animation:stagein .28s ease}
+  .dia-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .dia-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:4px}
+  .node{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:9px 12px;line-height:1.3}
+  .node b{display:block;font-size:13.5px;font-weight:600;color:#fff}
+  .node span{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5)}
+  .node.hot{border-color:#f59e0b;background:rgba(245,158,11,.10)}
+  .dia-mid{background:#0d141c;border:1px solid rgba(127,211,230,.45);border-radius:12px;padding:14px 16px;box-shadow:0 0 0 5px rgba(42,163,196,.10),0 30px 70px -30px rgba(0,0,0,.8)}
+  .dia-mid .dia-h{color:#7fd3e6}
+  .rec{margin:0;font-family:var(--mono);font-size:11px;line-height:1.7;color:rgba(255,255,255,.82);overflow-x:auto}
+  .rec i{font-style:normal;color:#7fd3e6}
+  .rec em{font-style:normal;font-weight:600;color:#f59e0b}
+  .rec u{text-decoration:none;color:#34d399}
+  .dia-arrow{position:relative;height:2px;margin:0 6px;background:linear-gradient(90deg,rgba(127,211,230,.2),#7fd3e6)}
+  .dia-arrow::after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid #7fd3e6;border-top:5px solid transparent;border-bottom:5px solid transparent}
+  .dia-arrow span{position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+  @media(max-width:820px){
+    .dia{grid-template-columns:1fr}
+    .dia-col:not(.dia-mid){display:grid;grid-template-columns:1fr 1fr}
+    .dia-col:not(.dia-mid) .dia-h{grid-column:1/-1}
+    .dia-arrow{width:2px;height:34px;margin:10px auto;background:linear-gradient(180deg,rgba(127,211,230,.2),#7fd3e6)}
+    .dia-arrow::after{right:-4px;top:auto;bottom:-1px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #7fd3e6;border-bottom:0}
+    .dia-arrow span{left:16px;top:8px;transform:none}
+    .rec{font-size:10px}
+  }
+  .notes{list-style:none;display:none;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .notes-flow{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:900px){.notes-flow{grid-template-columns:1fr 1fr}}
+  #stage-flow:checked~.notes-flow,#stage-meas:checked~.notes-meas,#stage-audit:checked~.notes-audit{display:grid}
+  .notes li{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.72);padding-left:14px;border-left:2px solid #2aa3c4}
+  .notes b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7fd3e6;margin-bottom:3px}
+  section p.stage-foot{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.38);margin-top:18px;max-width:none}
+  @media(max-width:640px){.stage{padding:16px 14px 16px;border-radius:14px}.stage-tabs label{font-size:12px;padding:6px 10px;white-space:nowrap}.notes{grid-template-columns:1fr;gap:10px}.win-bar span{display:none}}
+  @media(prefers-reduced-motion:reduce){#stage-meas:checked~.win .pane-meas,#stage-audit:checked~.win .pane-audit{animation:none}}
 </style>
 </head>
 <body>
@@ -195,15 +244,75 @@
   <h2>Labionexus Gateway.</h2>
   <p>The weak point in that chain is usually the standalone instrument: a balance, a pH meter, a Karl Fischer titrator whose reading an analyst still copies into the record by hand. <strong>Labionexus Gateway</strong> takes the reading straight from the instrument, signs it, and carries it into the laboratory information system with the audit trail attached.</p>
   <p style="margin-top:16px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--accentsoft);border-radius:0 8px 8px 0;max-width:66ch"><strong style="color:var(--ink)">Say</strong> an analyst reads 0.12% water on a Karl Fischer titrator and types it into the LIMS. A finger slips, 0.12 becomes 0.21, and the batch ships on a number no one can trace back. The Gateway removes the keystroke: the titrator's value is the value in the record.</p>
-  <div class="shots">
-    <figure class="shot">
-      <img src="/gateway-dashboard.png" width="2880" height="1800" loading="lazy" alt="Labionexus Gateway dashboard: connected instruments (Sartorius, Waters, Agilent, Mettler Toledo), SHA-256 verified measurements, 21 CFR Part 11 audit events">
-      <figcaption>Live dashboard: instruments, measurements and compliance at a glance.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="/gateway-audit.png" width="2880" height="1800" loading="lazy" alt="Labionexus Gateway audit trail: immutable, SHA-256 signed, chain verified, with certified PDF export">
-      <figcaption>Audit trail: every reading SHA-256 signed, chain verified.</figcaption>
-    </figure>
+  <div class="stage">
+    <input class="stage-radio" type="radio" name="stage" id="stage-flow" checked>
+    <input class="stage-radio" type="radio" name="stage" id="stage-meas">
+    <input class="stage-radio" type="radio" name="stage" id="stage-audit">
+    <div class="stage-tabs" role="presentation">
+      <label for="stage-flow">How it connects</label>
+      <label for="stage-meas">Measurements</label>
+      <label for="stage-audit">Audit trail</label>
+    </div>
+    <div class="dia" role="img" aria-label="Diagram: instruments (balance, pH meter, Karl Fischer titrator, osmometer) are read by the Labionexus Gateway over serial, USB, file export or API. The Gateway turns each reading into one record with sample, instrument, parameter, value, unit, time, operator, lot, method, a SHA-256 hash and an Ed25519 signature, and pushes it to the laboratory systems: LIMS, chromatography data system, QMS, or any system through the REST API, webhooks and CSV or PDF export.">
+      <div class="dia-col">
+        <div class="dia-h">Instruments</div>
+        <div class="node"><b>Balance</b><span>RS232</span></div>
+        <div class="node"><b>pH meter</b><span>USB</span></div>
+        <div class="node hot"><b>Karl Fischer titrator</b><span>RS232</span></div>
+        <div class="node"><b>Osmometer</b><span>file export</span></div>
+      </div>
+      <div class="dia-arrow"><span>reads</span></div>
+      <div class="dia-col dia-mid">
+        <div class="dia-h">Gateway · one record per reading</div>
+<pre class="rec"><code>{
+  <i>"sample"</i>:      "QC-2026-0412",
+  <i>"instrument"</i>:  "KF titrator KF851-0417",
+  <i>"parameter"</i>:   "Water content",
+  <i>"value"</i>:       <em>0.12</em>,
+  <i>"unit"</i>:        "%",
+  <i>"measured_at"</i>: "2026-12-28T13:53:00Z",
+  <i>"operator"</i>:    "demo_user",
+  <i>"lot"</i>:         "LOT-24A117",
+  <i>"method"</i>:      "KF-USP921-Ic",
+  <i>"hash"</i>:        <u>"sha256:f7b24e80…"</u>,
+  <i>"signature"</i>:   <u>"ed25519:9c41d7a2…"</u>
+}</code></pre>
+      </div>
+      <div class="dia-arrow"><span>pushes</span></div>
+      <div class="dia-col">
+        <div class="dia-h">Your systems</div>
+        <div class="node"><b>LIMS</b><span>LabWare, STARLIMS</span></div>
+        <div class="node"><b>Chromatography data</b><span>Empower</span></div>
+        <div class="node"><b>QMS</b><span>Veeva</span></div>
+        <div class="node"><b>Anything else</b><span>REST API, webhooks, CSV</span></div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Labionexus · Laboratory Data Platform</span></div>
+      <figure class="pane pane-meas">
+        <a href="/gateway-measurements.png"><img src="/gateway-measurements.png" width="1732" height="754" alt="Labionexus platform, measurements view for a Karl Fischer titrator: three water content readings (0.11 %, 0.14 %, 0.12 %), each with its timestamp and the start of its SHA-256 hash"></a>
+      </figure>
+      <figure class="pane pane-audit">
+        <a href="/gateway-audit-trail.png"><img src="/gateway-audit-trail.png" width="2360" height="1012" loading="lazy" alt="Labionexus platform, audit trail filtered on measurements: chain verified, 17 records, 0 broken; each entry shows timestamp, operation, user, changes and signature, with CSV and certified PDF export"></a>
+      </figure>
+    </div>
+    <ol class="notes notes-flow">
+      <li><b>1 · Read</b>Serial, USB, a file export or an API: whatever the instrument speaks. No one retypes the number.</li>
+      <li><b>2 · Hash</b>SHA-256 over the whole record. Change one digit later and the hash no longer matches.</li>
+      <li><b>3 · Sign</b>The Gateway signs with its own Ed25519 key. Anyone can re-verify with the public key alone.</li>
+      <li><b>4 · Chain</b>Each audit entry is tied to the one before it (HMAC-SHA256). Append-only: an edited or missing entry breaks the chain.</li>
+    </ol>
+    <ul class="notes notes-meas">
+      <li><b>The reading</b>Water content from the Karl Fischer titrator: 0.12 %.</li>
+      <li><b>The timestamp</b>When the instrument measured it.</li>
+      <li><b>The hash</b>A SHA-256 fingerprint stored with every value.</li>
+    </ul>
+    <ul class="notes notes-audit">
+      <li><b>The chain check</b>17 records, 0 broken.</li>
+      <li><b>One entry per reading</b>Who, when, and what changed.</li>
+      <li><b>The export</b>Audit CSV or certified PDF.</li>
+    </ul>
+    <p class="stage-foot">Demo data throughout. On the two screen tabs, select the screen to open it full size.</p>
   </div>
   <div class="cols">
     <div class="box">
